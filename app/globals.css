@@ -435,70 +435,93 @@
 }
 
 /* ============================================================
-   RADAR DE ANÁLISE — motion temático da intro
+   BOLA DE FUTEBOL 3D — motion temático da intro
    ============================================================ */
-.fm-radar { display: grid; place-items: center; }
-
-/* Anéis de pulso */
-.fm-radar-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid oklch(0.74 0.14 85 / 0.35);
-  animation: fm-radar-pulse 3s ease-out infinite;
-}
-.fm-radar-ring-2 { animation-delay: 1.5s; }
-@keyframes fm-radar-pulse {
-  0%   { transform: scale(0.55); opacity: 0.9; }
-  100% { transform: scale(1); opacity: 0; }
-}
-
-/* Varredura giratória do radar */
-.fm-radar-sweep {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, oklch(0.74 0.14 85 / 0.28) 50deg, transparent 90deg);
-  animation: fm-radar-spin 3.5s linear infinite;
-}
-@keyframes fm-radar-spin { to { transform: rotate(360deg); } }
-
-/* Núcleo com a logo */
-.fm-radar-core {
+.fm-ball-stage {
   position: relative;
-  z-index: 2;
+  width: 6rem;
+  height: 6rem;
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  border: 1px solid oklch(0.74 0.14 85 / 0.3);
-  background: oklch(0.16 0.01 250 / 0.7);
-  box-shadow: 0 0 18px -4px oklch(0.74 0.14 85 / 0.5);
-  animation: fm-glow-pulse 3s ease-in-out infinite;
+  animation: fm-ball-bob 2.4s ease-in-out infinite;
 }
 
-/* Bola orbitando */
-.fm-radar-orbit {
+/* Esfera */
+.fm-ball {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px oklch(0.74 0.14 85 / 0.25),
+    0 10px 26px -8px oklch(0 0 0 / 0.7),
+    0 0 26px -6px oklch(0.74 0.14 85 / 0.45);
+  isolation: isolate;
+}
+
+/* Textura rolando horizontalmente */
+.fm-ball-texture {
   position: absolute;
   inset: 0;
-  animation: fm-radar-spin 4.5s linear infinite;
+  background-image: url("/images/soccer-ball-texture.png");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  animation: fm-ball-roll 3.2s linear infinite;
 }
-.fm-radar-ball {
+
+/* Sombreamento esférico (escurece bordas, ilumina topo-esquerda) */
+.fm-ball-shade {
   position: absolute;
-  top: 50%;
-  left: -3px;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
+  inset: 0;
   border-radius: 50%;
-  background: oklch(0.9 0.1 90);
-  box-shadow: 0 0 10px 1px oklch(0.85 0.13 88 / 0.9);
+  background:
+    radial-gradient(circle at 32% 28%, transparent 0%, transparent 42%, oklch(0 0 0 / 0.45) 100%);
+  z-index: 2;
+}
+
+/* Brilho especular */
+.fm-ball-shine {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 38%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, oklch(1 0 0 / 0.55), transparent 70%);
+  filter: blur(2px);
+  z-index: 3;
+}
+
+/* Sombra projetada no chão */
+.fm-ball-shadow {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 4.5rem;
+  height: 0.7rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: oklch(0 0 0 / 0.5);
+  filter: blur(5px);
+  animation: fm-ball-shadow 2.4s ease-in-out infinite;
+}
+
+@keyframes fm-ball-roll {
+  from { background-position: 0 0; }
+  to   { background-position: -160px 0; }
+}
+@keyframes fm-ball-bob {
+  0%, 100% { transform: translateY(2px); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes fm-ball-shadow {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50%       { opacity: 0.3; transform: translateX(-50%) scale(0.82); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fm-radar-ring, .fm-radar-sweep, .fm-radar-orbit, .fm-radar-core { animation: none; }
-  .fm-radar-ring { opacity: 0.4; }
+  .fm-ball-stage, .fm-ball-texture, .fm-ball-shadow { animation: none; }
 }
 
 /* ============================================================

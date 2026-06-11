@@ -24,25 +24,18 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
   return (
     <div className="relative flex flex-col">
 
-      {/* Motion temático: radar de análise com bola orbitando */}
+      {/* Motion temático: bola de futebol 3D girando */}
       <div
         aria-hidden="true"
-        className="fm-pop-in pointer-events-none mb-1 flex h-28 items-center justify-center"
+        className="fm-pop-in pointer-events-none mb-1 flex h-32 items-center justify-center"
       >
-        <div className="fm-radar relative size-28">
-          <span className="fm-radar-ring" />
-          <span className="fm-radar-ring fm-radar-ring-2" />
-          <span className="fm-radar-sweep" />
-          <span className="fm-radar-core">
-            <img
-              src="/images/futmoney-icon-gold.png"
-              alt=""
-              className="size-8 object-contain"
-            />
-          </span>
-          <span className="fm-radar-orbit">
-            <span className="fm-radar-ball" />
-          </span>
+        <div className="fm-ball-stage">
+          <div className="fm-ball">
+            <span className="fm-ball-texture" />
+            <span className="fm-ball-shade" />
+            <span className="fm-ball-shine" />
+          </div>
+          <span className="fm-ball-shadow" />
         </div>
       </div>
 
