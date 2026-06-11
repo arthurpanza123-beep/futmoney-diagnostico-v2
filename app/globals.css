@@ -434,16 +434,60 @@
   50%       { background-position: 100% 50%; }
 }
 
-/* Grid técnico de fundo */
-.fm-grid-overlay {
-  background-image:
-    linear-gradient(oklch(1 0 0 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent 75%);
+@keyframes fm-neon-grid-scroll {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 80px, 0 80px; }
 }
 
+@keyframes fm-neon-grid-pulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; }
+}
+
+.fm-neon-grid {
+  background-image:
+    linear-gradient(oklch(0.74 0.14 85 / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.74 0.14 85 / 0.55) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation:
+    fm-neon-grid-scroll 4s linear infinite,
+    fm-neon-grid-pulse  4s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px oklch(0.74 0.14 85 / 0.6));
+}
+
+/* Camada de linhas mestras mais brilhantes (a cada 4 células = 320px) */
+.fm-neon-grid::before {
+  content: "";
+  position: absolute;
+  inset: -80px 0 0 0;
+  background-image:
+    linear-gradient(oklch(0.82 0.16 88 / 0.9) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.82 0.16 88 / 0.9) 1px, transparent 1px);
+  background-size: 320px 320px;
+  animation: fm-neon-grid-scroll 16s linear infinite;
+  filter: drop-shadow(0 0 8px oklch(0.82 0.16 88 / 0.8));
+}
+
+/* Pontos neon nas intersecções */
+.fm-neon-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, oklch(0.88 0.14 88 / 0.9) 2px, transparent 2px);
+  background-size: 80px 80px;
+  animation:
+    fm-neon-grid-scroll 4s linear infinite,
+    fm-neon-grid-pulse  6s ease-in-out infinite reverse;
+  filter: drop-shadow(0 0 6px oklch(0.88 0.14 88));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-neon-grid,
+  .fm-neon-grid::before,
+  .fm-neon-grid::after {
+    animation: none;
+  }
+}
 /* Sheen sweep em cards */
 .fm-sheen-sweep { position: relative; overflow: hidden; }
 .fm-sheen-sweep::before {
@@ -462,15 +506,8 @@
 }
 @keyframes fm-sheen { to { transform: translateX(120%); } }
 
-/* Aura respirando */
-.fm-aura { animation: fm-aura-breathe 7s ease-in-out infinite; }
-@keyframes fm-aura-breathe {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50%       { opacity: 0.9; transform: scale(1.08); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .fm-sheen-sweep::before, .fm-aura { animation: none; }
+  .fm-sheen-sweep::before { animation: none; }
   .fm-sheen-sweep::before { display: none; }
 }
 

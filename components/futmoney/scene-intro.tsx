@@ -9,15 +9,6 @@ interface SceneIntroProps {
 export function SceneIntro({ onStart }: SceneIntroProps) {
   return (
     <div className="relative flex flex-col">
-      {/* Aura dourada respirando atrás do título */}
-      <div
-        aria-hidden="true"
-        className="fm-aura pointer-events-none absolute -top-10 left-0 right-0 -z-10 h-56"
-        style={{
-          background:
-            "radial-gradient(ellipse 50% 60% at 50% 30%, oklch(0.74 0.14 85 / 0.12), transparent 72%)",
-        }}
-      />
 
       <span className="fm-pop-in fm-d-1 inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary backdrop-blur-sm">
         Diagnóstico exclusivo
