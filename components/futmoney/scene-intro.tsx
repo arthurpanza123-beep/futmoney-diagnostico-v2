@@ -1,12 +1,26 @@
 "use client"
 
-import { ArrowRight } from "lucide-react"
+import { useState } from "react"
+import { ArrowRight, User } from "lucide-react"
 
 interface SceneIntroProps {
-  onStart: () => void
+  onStart: (name: string) => void
 }
 
 export function SceneIntro({ onStart }: SceneIntroProps) {
+  const [name, setName] = useState("")
+  const [error, setError] = useState<string | null>(null)
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (name.trim().length < 2) {
+      setError("Coloca seu nome para continuar.")
+      return
+    }
+    setError(null)
+    onStart(name.trim())
+  }
+
   return (
     <div className="relative flex flex-col">
 
@@ -52,16 +66,36 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
         ))}
       </ul>
 
-      <button
-        type="button"
-        onClick={onStart}
-        className="fm-gold-btn fm-agent-in fm-d-6 fm-sheen-sweep mt-9 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-base font-bold text-primary-foreground active:scale-[0.98]"
-      >
-        Começar diagnóstico
-        <ArrowRight className="size-5" aria-hidden="true" />
-      </button>
+      <form onSubmit={handleSubmit} className="fm-agent-in fm-d-6 mt-9 flex flex-col gap-3">
+        <div className="relative">
+          <User
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/50"
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => { setName(e.target.value); if (error) setError(null) }}
+            placeholder="Qual é o seu nome?"
+            autoComplete="given-name"
+            aria-label="Seu nome"
+            aria-invalid={!!error}
+            className="w-full rounded-2xl border border-white/[0.09] bg-white/[0.05] py-3.5 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 backdrop-blur-sm focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60 transition-colors"
+          />
+        </div>
+        {error && (
+          <p className="text-xs text-destructive" role="alert">{error}</p>
+        )}
+        <button
+          type="submit"
+          className="fm-gold-btn fm-sheen-sweep flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-base font-bold text-primary-foreground active:scale-[0.98]"
+        >
+          Começar diagnóstico
+          <ArrowRight className="size-5" aria-hidden="true" />
+        </button>
+      </form>
 
-      <p className="fm-agent-in fm-d-6 mt-3.5 text-center text-[11px] text-muted-foreground/60">
+      <p className="fm-agent-in fm-d-7 mt-3.5 text-center text-[11px] text-muted-foreground/60">
         Leva menos de 1 minuto · sem promessa de renda
       </p>
     </div>

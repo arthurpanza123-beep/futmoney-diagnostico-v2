@@ -2,10 +2,6 @@
 
 import { ArrowRight, Clapperboard, Sparkles, Trophy, Users } from "lucide-react"
 
-interface SceneMethodProps {
-  onContinue: () => void
-}
-
 const FLOW = [
   { icon: Trophy, label: "Futebol", desc: "o assunto que você já domina" },
   { icon: Clapperboard, label: "Conteúdo", desc: "vira tema de vídeos e posts" },
@@ -13,11 +9,17 @@ const FLOW = [
   { icon: Sparkles, label: "Oportunidade", desc: "um passo a passo de monetização" },
 ]
 
-export function SceneMethod({ onContinue }: SceneMethodProps) {
+interface SceneMethodProps {
+  onContinue: () => void
+  name?: string
+}
+
+export function SceneMethod({ onContinue, name }: SceneMethodProps) {
+  const firstName = name ? name.split(" ")[0] : null
   return (
     <div className="flex flex-col">
       <h2 className="fm-agent-in font-display text-[1.75rem] font-medium leading-[1.12] tracking-tight text-foreground text-balance">
-        A lógica por trás do{" "}
+        {firstName ? `${firstName}, a lógica por trás do ` : "A lógica por trás do "}
         <span className="fm-shimmer-text italic">FutMoney</span>
       </h2>
       <p className="fm-agent-in fm-d-1 mt-2 text-sm leading-relaxed text-muted-foreground">

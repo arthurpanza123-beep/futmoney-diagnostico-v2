@@ -434,57 +434,81 @@
   50%       { background-position: 100% 50%; }
 }
 
-@keyframes fm-neon-grid-scroll {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 0 80px, 0 80px; }
+/* ============================================================
+   CAMPO DE FUTEBOL — fundo animado estilo broadcast
+   ============================================================ */
+
+@keyframes fm-field-scroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 120px; }
 }
 
-@keyframes fm-neon-grid-pulse {
-  0%, 100% { opacity: 0.7; }
-  50%       { opacity: 1; }
+@keyframes fm-field-pulse {
+  0%, 100% { opacity: 0.22; }
+  50%       { opacity: 0.32; }
 }
 
-.fm-neon-grid {
+/* Gramado: faixas alternadas horizontais (efeito corte de grama) */
+.fm-field-bg {
+  animation: fm-field-pulse 8s ease-in-out infinite;
+  /* Faixas do gramado */
   background-image:
-    linear-gradient(oklch(0.74 0.14 85 / 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.74 0.14 85 / 0.55) 1px, transparent 1px);
-  background-size: 80px 80px;
-  animation:
-    fm-neon-grid-scroll 4s linear infinite,
-    fm-neon-grid-pulse  4s ease-in-out infinite;
-  filter: drop-shadow(0 0 4px oklch(0.74 0.14 85 / 0.6));
+    /* linhas de faixas do gramado (claro/escuro) */
+    repeating-linear-gradient(
+      180deg,
+      oklch(0.35 0.08 145 / 0.38) 0px,
+      oklch(0.35 0.08 145 / 0.38) 60px,
+      oklch(0.28 0.07 145 / 0.22) 60px,
+      oklch(0.28 0.07 145 / 0.22) 120px
+    );
+  background-size: 100% 120px;
 }
 
-/* Camada de linhas mestras mais brilhantes (a cada 4 células = 320px) */
-.fm-neon-grid::before {
-  content: "";
-  position: absolute;
-  inset: -80px 0 0 0;
-  background-image:
-    linear-gradient(oklch(0.82 0.16 88 / 0.9) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.82 0.16 88 / 0.9) 1px, transparent 1px);
-  background-size: 320px 320px;
-  animation: fm-neon-grid-scroll 16s linear infinite;
-  filter: drop-shadow(0 0 8px oklch(0.82 0.16 88 / 0.8));
-}
-
-/* Pontos neon nas intersecções */
-.fm-neon-grid::after {
+/* Linhas do campo por cima */
+.fm-field-bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, oklch(0.88 0.14 88 / 0.9) 2px, transparent 2px);
-  background-size: 80px 80px;
-  animation:
-    fm-neon-grid-scroll 4s linear infinite,
-    fm-neon-grid-pulse  6s ease-in-out infinite reverse;
-  filter: drop-shadow(0 0 6px oklch(0.88 0.14 88));
+  background-image:
+    /* Linha central horizontal */
+    linear-gradient(180deg, transparent calc(50% - 0.5px), oklch(1 0 0 / 0.18) calc(50% - 0.5px), oklch(1 0 0 / 0.18) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    /* Linha lateral esquerda */
+    linear-gradient(90deg, transparent 3%, oklch(1 0 0 / 0.15) 3%, oklch(1 0 0 / 0.15) calc(3% + 1px), transparent calc(3% + 1px)),
+    /* Linha lateral direita */
+    linear-gradient(90deg, transparent 97%, oklch(1 0 0 / 0.15) 97%, oklch(1 0 0 / 0.15) calc(97% + 1px), transparent calc(97% + 1px)),
+    /* Linhas verticais de área (esquerda) */
+    linear-gradient(90deg, transparent 18%, oklch(1 0 0 / 0.12) 18%, oklch(1 0 0 / 0.12) calc(18% + 1px), transparent calc(18% + 1px)),
+    /* Linhas verticais de área (direita) */
+    linear-gradient(90deg, transparent 82%, oklch(1 0 0 / 0.12) 82%, oklch(1 0 0 / 0.12) calc(82% + 1px), transparent calc(82% + 1px)),
+    /* Linha de fundo (gol topo) */
+    linear-gradient(180deg, transparent 5%, oklch(1 0 0 / 0.14) 5%, oklch(1 0 0 / 0.14) calc(5% + 1px), transparent calc(5% + 1px)),
+    /* Linha de fundo (gol baixo) */
+    linear-gradient(180deg, transparent 95%, oklch(1 0 0 / 0.14) 95%, oklch(1 0 0 / 0.14) calc(95% + 1px), transparent calc(95% + 1px));
+  background-size: 100% 100%;
+}
+
+/* Círculo central */
+.fm-field-bg::after {
+  content: "";
+  position: absolute;
+  /* centro exato da tela */
+  top: 50%;
+  left: 50%;
+  width: min(50vw, 240px);
+  height: min(50vw, 240px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid oklch(1 0 0 / 0.16);
+  /* ponto central */
+  box-shadow: 0 0 0 2px oklch(1 0 0 / 0.06);
+  /* scroll animado lento para imitar câmera se movendo */
+  animation: fm-field-pulse 8s ease-in-out infinite reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fm-neon-grid,
-  .fm-neon-grid::before,
-  .fm-neon-grid::after {
+  .fm-field-bg,
+  .fm-field-bg::before,
+  .fm-field-bg::after {
     animation: none;
   }
 }

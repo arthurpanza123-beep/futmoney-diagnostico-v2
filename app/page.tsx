@@ -47,13 +47,13 @@ export default function Page() {
 
   return (
     <main className="relative isolate flex h-dvh w-full flex-col overflow-hidden" style={{ maxWidth: "100vw" }}>
-      {/* Grid neon animado como primeira camada */}
+      {/* Campo de futebol animado como fundo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{ clipPath: "inset(0)" }}
       >
-        <div className="fm-neon-grid absolute inset-0" />
+        <div className="fm-field-bg absolute inset-0" />
       </div>
 
       {/* Conteúdo acima do grid */}

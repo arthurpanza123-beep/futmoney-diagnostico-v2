@@ -9,7 +9,6 @@ import {
   BookOpen,
   CalendarClock,
   FileText,
-  Lock,
   Phone,
   Star,
   Target,
@@ -23,7 +22,7 @@ interface SceneResultProps {
   profile: string
   experience: string
   goal: string
-  onNameCaptured: (name: string) => void
+  name?: string
   onPhoneCaptured: (phone: string) => void
   onCheckout: () => void
 }
@@ -47,20 +46,21 @@ const FLOW = [
   { icon: TrendingUp, label: "Oportunidade", isLogo: false },
 ] as const
 
-type CaptureStep = "name" | "phone" | "done"
+type CaptureStep = "phone" | "done"
 
 export function SceneResult({
   profile,
   experience,
   goal,
-  onNameCaptured,
+  name,
   onPhoneCaptured,
   onCheckout,
 }: SceneResultProps) {
-  const [step, setStep] = useState<CaptureStep>("name")
-  const [name, setName] = useState("")
+  const [step, setStep] = useState<CaptureStep>("phone")
   const [phone, setPhone] = useState("")
   const [error, setError] = useState<string | null>(null)
+
+  const firstName = name ? name.split(" ")[0] : null
 
   const rows = [
     { icon: User, label: "Perfil", value: shortProfile(profile) },
@@ -68,17 +68,6 @@ export function SceneResult({
     { icon: Target, label: "Objetivo", value: goal || "Explorar o método" },
     { icon: BookOpen, label: "Caminho recomendado", value: "Conteúdo guiado com futebol" },
   ]
-
-  function handleNameSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (name.trim().length < 2) {
-      setError("Me diz seu nome para liberar o próximo passo.")
-      return
-    }
-    setError(null)
-    onNameCaptured(name.trim())
-    setStep("phone")
-  }
 
   function handlePhoneSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -101,7 +90,7 @@ export function SceneResult({
         </span>
 
         <h2 className="fm-agent-in fm-d-1 mt-4 font-display text-[2rem] font-medium leading-[1.08] tracking-tight text-foreground text-balance">
-          Seu perfil combina com o{" "}
+          {firstName ? `${firstName}, seu perfil combina com o ` : "Seu perfil combina com o "}
           <span className="fm-shimmer-text italic">FutMoney</span>
         </h2>
 
@@ -172,49 +161,14 @@ export function SceneResult({
         </ul>
       </div>
 
-      {/* Captura: nome → telefone → sucesso */}
+      {/* Captura só de WhatsApp */}
       <div className="fm-agent-in fm-d-9 mt-5">
-        {step === "name" && (
-          <form onSubmit={handleNameSubmit} className="flex flex-col gap-3">
-            <p className="text-center text-sm font-medium text-foreground">
-              Preencha para liberar seu próximo passo
-            </p>
-            <div className="relative">
-              <User
-                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/60"
-                aria-hidden="true"
-              />
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => { setName(e.target.value); if (error) setError(null) }}
-                placeholder="Seu nome"
-                autoComplete="name"
-                aria-label="Seu nome"
-                aria-invalid={!!error}
-                className="w-full rounded-2xl border border-white/[0.09] bg-white/[0.05] py-3.5 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 backdrop-blur-sm focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60"
-              />
-            </div>
-            {error && (
-              <p className="fm-bubble-in flex items-center gap-1.5 text-xs text-destructive" role="alert">
-                <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                {error}
-              </p>
-            )}
-            <button
-              type="submit"
-              className="fm-gold-btn flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-base font-bold text-primary-foreground active:scale-[0.98]"
-            >
-              Continuar
-              <ArrowRight className="size-5" aria-hidden="true" />
-            </button>
-          </form>
-        )}
-
         {step === "phone" && (
-          <form onSubmit={handlePhoneSubmit} className="fm-card-in flex flex-col gap-3">
+          <form onSubmit={handlePhoneSubmit} className="flex flex-col gap-3">
             <p className="text-center text-sm font-medium text-foreground">
-              {name ? `Quase lá, ${name.split(" ")[0]}.` : "Quase lá."} Seu WhatsApp:
+              {firstName
+                ? `${firstName}, manda seu WhatsApp para liberar o acesso:`
+                : "Manda seu WhatsApp para liberar o acesso:"}
             </p>
             <div className="relative">
               <Phone
@@ -230,9 +184,7 @@ export function SceneResult({
                 inputMode="numeric"
                 aria-label="Seu WhatsApp"
                 aria-invalid={!!error}
-                /* eslint-disable-next-line jsx-a11y/no-autofocus */
-                autoFocus
-                className="w-full rounded-2xl border border-white/[0.09] bg-white/[0.05] py-3.5 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 backdrop-blur-sm focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60"
+                className="w-full rounded-2xl border border-white/[0.09] bg-white/[0.05] py-3.5 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 backdrop-blur-sm focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60 transition-colors"
               />
             </div>
             {error && (
@@ -255,7 +207,7 @@ export function SceneResult({
           <div className="fm-card-in flex flex-col gap-4">
             <div className="fm-pop-in flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3.5 text-sm font-semibold text-primary">
               <BadgeCheck className="size-4" aria-hidden="true" />
-              Diagnóstico salvo com sucesso
+              {firstName ? `${firstName}, diagnóstico salvo com sucesso!` : "Diagnóstico salvo com sucesso"}
             </div>
             <p className="text-center text-sm leading-relaxed text-muted-foreground">
               Seu acesso ao método completo foi liberado.
@@ -270,11 +222,6 @@ export function SceneResult({
             </button>
           </div>
         )}
-
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] leading-relaxed text-muted-foreground/70">
-          <Lock className="size-3 shrink-0" aria-hidden="true" />
-          Acesso liberado em futmoney.f9store.com.br
-        </p>
       </div>
     </div>
   )

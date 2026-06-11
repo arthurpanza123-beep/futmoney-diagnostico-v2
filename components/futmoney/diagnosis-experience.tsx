@@ -76,8 +76,9 @@ export function DiagnosisExperience({
     [onStageChange],
   )
 
-  function handleStart() {
-    track("started_diagnosis")
+  function handleStart(name: string) {
+    updateLead({ name, currentStep: "chat" })
+    track("started_diagnosis", { name })
     goTo("profile")
   }
 
@@ -109,11 +110,6 @@ export function DiagnosisExperience({
     onVideoWatched({ ...leadRef.current, watchedVideo: true })
   }
 
-  function handleNameCaptured(name: string) {
-    updateLead({ name, currentStep: "capture" })
-    track("captured_name", { name })
-  }
-
   function handlePhoneCaptured(phone: string) {
     updateLead({ phone, currentStep: "success" })
     track("captured_phone")
@@ -138,7 +134,7 @@ export function DiagnosisExperience({
             leaving={leaving}
           >
             <SceneQuestion
-              intro="Para começar, me ajuda a te entender melhor."
+              intro={lead.name ? `Boa, ${lead.name.split(" ")[0]}! Vamos entender melhor o seu perfil.` : "Para começar, me ajuda a te entender melhor."}
               question="Qual dessas frases mais combina com você hoje?"
               options={[
                 { label: "Acompanho futebol quase todos os dias", hint: "Faz parte da minha rotina" },
@@ -169,7 +165,7 @@ export function DiagnosisExperience({
           >
             <SceneQuestion
               intro="Agora sobre a sua experiência criando conteúdo."
-              question="Hoje você já transforma esse interesse em conteúdo?"
+              question={lead.name ? `${lead.name.split(" ")[0]}, hoje você já transforma esse interesse em conteúdo?` : "Hoje você já transforma esse interesse em conteúdo?"}
               options={[
                 { label: "Já posto vídeos ou cortes", hint: "Tenho presença online ativa" },
                 { label: "Já tentei algumas vezes", hint: "Postei, mas sem constância" },
@@ -200,7 +196,7 @@ export function DiagnosisExperience({
             {goalPhase === "choosing" ? (
               <div className="flex flex-col">
                 <p className="fm-agent-in mb-2 text-sm leading-relaxed text-muted-foreground">
-                  Essa é a mais importante.
+                  {lead.name ? `${lead.name.split(" ")[0]}, essa é a mais importante.` : "Essa é a mais importante."}
                 </p>
                 <h2 className="fm-agent-in fm-d-1 mb-6 font-display text-[1.75rem] font-medium leading-[1.12] tracking-tight text-foreground text-balance">
                   O que você mais busca agora?
@@ -234,7 +230,7 @@ export function DiagnosisExperience({
             eyebrow="Seu caminho"
             leaving={leaving}
           >
-            <SceneMethod onContinue={handleMethodContinue} />
+            <SceneMethod onContinue={handleMethodContinue} name={lead.name} />
           </SceneShell>
         )
 
@@ -268,7 +264,7 @@ export function DiagnosisExperience({
               profile={lead.profile}
               experience={lead.contentExperience}
               goal={lead.goal}
-              onNameCaptured={handleNameCaptured}
+              name={lead.name}
               onPhoneCaptured={handlePhoneCaptured}
               onCheckout={onLpClick}
             />
