@@ -39,7 +39,7 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
             revelar o
           </span>
         </span>
-        <span className="mt-1 flex items-center gap-3">
+        <span className="mt-2 flex items-center gap-3.5">
           {/* Bola de futebol 3D com a logo sobreposta */}
           <span
             aria-hidden="true"
@@ -51,11 +51,13 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
                 <span className="fm-ball-shade" />
                 <span className="fm-ball-shine" />
               </span>
-              <img
-                src="/images/futmoney-icon-gold.png"
-                alt=""
-                className="fm-ball-logo"
-              />
+              <span className="fm-ball-badge">
+                <img
+                  src="/images/futmoney-icon-gold.png"
+                  alt=""
+                  className="fm-ball-logo"
+                />
+              </span>
               <span className="fm-ball-shadow" />
             </span>
           </span>
