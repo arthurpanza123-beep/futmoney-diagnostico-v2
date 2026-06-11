@@ -446,6 +446,34 @@
   animation: fm-ball-bob 2.4s ease-in-out infinite;
 }
 
+/* Variante compacta, inline com o título */
+.fm-ball-stage-sm {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.fm-ball-stage-sm .fm-ball {
+  width: 3rem;
+  height: 3rem;
+}
+.fm-ball-stage-sm .fm-ball-shadow {
+  width: 2.5rem;
+  height: 0.45rem;
+  bottom: -1px;
+}
+
+/* Logo do FutMoney sobreposta no centro da bola */
+.fm-ball-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 58%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  z-index: 4;
+  filter: drop-shadow(0 1px 3px oklch(0 0 0 / 0.6));
+}
+
 /* Esfera */
 .fm-ball {
   position: relative;
