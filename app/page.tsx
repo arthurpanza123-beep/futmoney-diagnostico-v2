@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import {
   CHECKOUT_URL,
-  EVENT_SCORES,
-  type FMEvent,
   type FMEventType,
   initialLead,
   type MockLead,
@@ -12,21 +10,16 @@ import {
   onStepCompleted,
 } from "@/lib/futmoney"
 import { DiagnosisExperience } from "@/components/futmoney/diagnosis-experience"
-import { EventLoggerMock } from "@/components/futmoney/event-logger-mock"
 
 export default function Page() {
-  const [stage, setStage] = useState(0)
   const [lead, setLead] = useState<MockLead>(initialLead)
-  const [events, setEvents] = useState<FMEvent[]>([])
   const leadRef = useRef(lead)
   leadRef.current = lead
   const viewedRef = useRef(false)
 
   const track = useCallback(
     (type: FMEventType, data?: Record<string, string>) => {
-      const event: FMEvent = { type, at: Date.now(), data }
-      setEvents((prev) => [...prev, event])
-      setLead((prev) => ({ ...prev, score: prev.score + EVENT_SCORES[type] }))
+      setLead((prev) => ({ ...prev }))
     },
     [],
   )
@@ -53,7 +46,9 @@ export default function Page() {
   }
 
   return (
-    <main className="relative flex h-dvh flex-col overflow-hidden">
+    <main className="relative flex h-dvh w-full flex-col overflow-hidden"
+      style={{ maxWidth: "100vw" }}
+    >
       {/* Fundo cinematográfico em camadas — apenas para PC usa estádio com mais opacidade */}
       <div
         aria-hidden="true"
@@ -108,14 +103,12 @@ export default function Page() {
             lead={lead}
             track={track}
             updateLead={updateLead}
-            onStageChange={setStage}
+            onStageChange={() => {}}
             onLpClick={handleLpClick}
           />
         </div>
       </div>
 
-      {/* Logger de dev — invisível em produção real, discreto no dev */}
-      <EventLoggerMock events={events} lead={lead} />
     </main>
   )
 }
