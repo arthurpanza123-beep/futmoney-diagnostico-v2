@@ -21,9 +21,9 @@ export function SceneShell({
   return (
     <div className="flex h-full flex-col">
       {/* Header: logo + progresso */}
-      <header className="flex flex-col gap-4 px-5 pb-2 pt-5 md:px-7 md:pt-7">
-        {/* Logo FutMoney */}
-        <div className="flex items-center gap-3">
+      <header className="flex flex-col gap-4 px-5 pb-2 pt-5 md:px-8 md:pt-8">
+        {/* Logo FutMoney — só no mobile (no desktop o painel lateral exibe a marca) */}
+        <div className="flex items-center gap-3 md:hidden">
           <div className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-amber-400/20 bg-amber-400/10 shadow-[0_0_12px_-2px_oklch(0.74_0.14_85/0.3)]">
             <img
               src="/images/futmoney-icon-gold.png"

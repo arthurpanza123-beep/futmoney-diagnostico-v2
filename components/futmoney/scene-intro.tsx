@@ -28,7 +28,7 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
         Diagnóstico exclusivo
       </span>
 
-      <h1 className="mt-6 font-display text-[2.6rem] font-medium leading-[1.04] tracking-tight text-foreground">
+      <h1 className="mt-6 font-display text-[2.7rem] font-medium leading-[1.02] tracking-tight text-foreground">
         <span className="fm-reveal-mask block overflow-hidden">
           <span className="block" style={{ animationDelay: "0.05s" }}>
             Antes de
@@ -39,32 +39,9 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
             revelar o
           </span>
         </span>
-        <span className="mt-2 flex items-center gap-3.5">
-          {/* Bola de futebol 3D com a logo sobreposta */}
-          <span
-            aria-hidden="true"
-            className="fm-pop-in fm-d-2 pointer-events-none inline-flex shrink-0"
-          >
-            <span className="fm-ball-stage fm-ball-stage-sm">
-              <span className="fm-ball">
-                <span className="fm-ball-texture" />
-                <span className="fm-ball-shade" />
-                <span className="fm-ball-shine" />
-              </span>
-              <span className="fm-ball-badge">
-                <img
-                  src="/images/futmoney-icon-gold.png"
-                  alt=""
-                  className="fm-ball-logo"
-                />
-              </span>
-              <span className="fm-ball-shadow" />
-            </span>
-          </span>
-          <span className="fm-reveal-mask block overflow-hidden">
-            <span className="fm-shimmer-text block italic" style={{ animationDelay: "0.21s" }}>
-              FutMoney
-            </span>
+        <span className="fm-reveal-mask block overflow-hidden">
+          <span className="fm-shimmer-text block italic" style={{ animationDelay: "0.21s" }}>
+            FutMoney
           </span>
         </span>
       </h1>
