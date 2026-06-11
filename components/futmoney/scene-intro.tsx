@@ -24,6 +24,28 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
   return (
     <div className="relative flex flex-col">
 
+      {/* Motion temático: radar de análise com bola orbitando */}
+      <div
+        aria-hidden="true"
+        className="fm-pop-in pointer-events-none mb-1 flex h-28 items-center justify-center"
+      >
+        <div className="fm-radar relative size-28">
+          <span className="fm-radar-ring" />
+          <span className="fm-radar-ring fm-radar-ring-2" />
+          <span className="fm-radar-sweep" />
+          <span className="fm-radar-core">
+            <img
+              src="/images/futmoney-icon-gold.png"
+              alt=""
+              className="size-8 object-contain"
+            />
+          </span>
+          <span className="fm-radar-orbit">
+            <span className="fm-radar-ball" />
+          </span>
+        </div>
+      </div>
+
       <span className="fm-pop-in fm-d-1 inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary backdrop-blur-sm">
         Diagnóstico exclusivo
       </span>

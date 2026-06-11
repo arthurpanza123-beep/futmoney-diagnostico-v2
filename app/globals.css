@@ -406,7 +406,7 @@
   letter-spacing: -0.01em;
 }
 
-.fm-reveal-mask { display: block; overflow: hidden; }
+.fm-reveal-mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .fm-reveal-mask > span {
   display: block;
   transform: translateY(105%);
@@ -432,6 +432,73 @@
 @keyframes fm-shimmer-move {
   0%, 100% { background-position: 0% 50%; }
   50%       { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   RADAR DE ANÁLISE — motion temático da intro
+   ============================================================ */
+.fm-radar { display: grid; place-items: center; }
+
+/* Anéis de pulso */
+.fm-radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid oklch(0.74 0.14 85 / 0.35);
+  animation: fm-radar-pulse 3s ease-out infinite;
+}
+.fm-radar-ring-2 { animation-delay: 1.5s; }
+@keyframes fm-radar-pulse {
+  0%   { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Varredura giratória do radar */
+.fm-radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, oklch(0.74 0.14 85 / 0.28) 50deg, transparent 90deg);
+  animation: fm-radar-spin 3.5s linear infinite;
+}
+@keyframes fm-radar-spin { to { transform: rotate(360deg); } }
+
+/* Núcleo com a logo */
+.fm-radar-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 1px solid oklch(0.74 0.14 85 / 0.3);
+  background: oklch(0.16 0.01 250 / 0.7);
+  box-shadow: 0 0 18px -4px oklch(0.74 0.14 85 / 0.5);
+  animation: fm-glow-pulse 3s ease-in-out infinite;
+}
+
+/* Bola orbitando */
+.fm-radar-orbit {
+  position: absolute;
+  inset: 0;
+  animation: fm-radar-spin 4.5s linear infinite;
+}
+.fm-radar-ball {
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: oklch(0.9 0.1 90);
+  box-shadow: 0 0 10px 1px oklch(0.85 0.13 88 / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-radar-ring, .fm-radar-sweep, .fm-radar-orbit, .fm-radar-core { animation: none; }
+  .fm-radar-ring { opacity: 0.4; }
 }
 
 /* ============================================================
