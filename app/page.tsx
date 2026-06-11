@@ -47,13 +47,28 @@ export default function Page() {
 
   return (
     <main className="relative isolate flex h-dvh w-full flex-col overflow-hidden" style={{ maxWidth: "100vw" }}>
-      {/* Campo de futebol animado como fundo */}
+      {/* Campo de futebol + neon dourado como fundo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{ clipPath: "inset(0)" }}
       >
         <div className="fm-field-bg absolute inset-0" />
+        {/* Aura neon dourada respirando no centro */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse 80% 55% at 50% 50%, oklch(0.74 0.14 85 / 0.07) 0%, transparent 70%)",
+            animation: "fm-field-pulse 6s ease-in-out infinite",
+          }}
+        />
+        {/* Brilho dourado no topo */}
+        <div
+          className="absolute inset-x-0 top-0 h-48"
+          style={{
+            background: "radial-gradient(ellipse 70% 100% at 50% 0%, oklch(0.74 0.14 85 / 0.1) 0%, transparent 75%)",
+          }}
+        />
       </div>
 
       {/* Conteúdo acima do grid */}

@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { ProgressIndicator } from "./progress-indicator"
 
@@ -23,15 +22,15 @@ export function SceneShell({
     <div className="flex h-full flex-col">
       {/* Header: logo + progresso */}
       <header className="flex flex-col gap-4 px-5 pb-2 pt-5 md:px-7 md:pt-7">
+        {/* Logo FutMoney */}
         <div className="flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-[14px] border border-white/[0.08] bg-white/[0.05] shadow-[0_2px_8px_-2px_oklch(0_0_0/0.4)]">
-            <Image
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-amber-400/20 bg-amber-400/10 shadow-[0_0_12px_-2px_oklch(0.74_0.14_85/0.3)]">
+            <img
               src="/images/futmoney-icon-gold.png"
               alt=""
               width={28}
               height={28}
-              className="size-7"
-              priority
+              className="size-7 object-contain"
             />
           </div>
           <div className="min-w-0 flex-1 leading-tight">

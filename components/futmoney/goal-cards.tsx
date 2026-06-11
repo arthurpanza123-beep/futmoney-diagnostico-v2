@@ -26,11 +26,12 @@ export function GoalCards({ onSelect }: GoalCardsProps) {
   }
 
   return (
-    <div className="w-full max-w-sm" role="group" aria-label="Escolha seu objetivo">
+    <div className="w-full" role="group" aria-label="Escolha seu objetivo">
       <div className="grid grid-cols-2 gap-2.5">
         {GOALS.map((goal, i) => {
           const isSelected = selected === goal.label
           const isDimmed = selected !== null && !isSelected
+          const isLast = i === GOALS.length - 1
           return (
             <button
               key={goal.label}
@@ -38,7 +39,8 @@ export function GoalCards({ onSelect }: GoalCardsProps) {
               onClick={() => handleSelect(goal.label)}
               disabled={selected !== null}
               className={cn(
-                `fm-card fm-card-in fm-d-${i + 1} relative flex min-h-24 flex-col items-start justify-between gap-2 rounded-xl p-3 text-left transition-all duration-500 last:col-span-2 last:min-h-16 last:flex-row last:items-center`,
+                `fm-card fm-card-in fm-d-${i + 1} relative flex flex-col items-start justify-between gap-2 rounded-xl p-3 text-left transition-all duration-500`,
+                isLast ? "col-span-2 min-h-14 flex-row items-center" : "min-h-24",
                 isSelected && "fm-card-active scale-[1.03]",
                 isDimmed && "opacity-40 blur-[1px]",
                 !selected && "hover:border-primary/30 hover:bg-secondary/60 active:scale-[0.98]",
@@ -46,7 +48,7 @@ export function GoalCards({ onSelect }: GoalCardsProps) {
             >
               <goal.icon
                 className={cn(
-                  "size-4.5 transition-colors",
+                  "size-4.5 shrink-0 transition-colors",
                   isSelected ? "text-primary" : "text-muted-foreground",
                 )}
                 aria-hidden="true"
