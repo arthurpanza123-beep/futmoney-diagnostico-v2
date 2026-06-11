@@ -12,7 +12,7 @@ export function SceneIntro({ onStart }: SceneIntroProps) {
       {/* Aura dourada respirando atrás do título */}
       <div
         aria-hidden="true"
-        className="fm-aura pointer-events-none absolute -top-10 left-1/2 -z-10 h-56 w-[130%] -translate-x-1/2"
+        className="fm-aura pointer-events-none absolute -top-10 left-0 right-0 -z-10 h-56"
         style={{
           background:
             "radial-gradient(ellipse 50% 60% at 50% 30%, oklch(0.74 0.14 85 / 0.12), transparent 72%)",

@@ -46,13 +46,12 @@ export default function Page() {
   }
 
   return (
-    <main className="relative flex h-dvh w-full flex-col overflow-hidden"
-      style={{ maxWidth: "100vw" }}
-    >
+    <main className="relative flex h-dvh w-full flex-col overflow-hidden" style={{ maxWidth: "100vw" }}>
       {/* Fundo cinematográfico em camadas — apenas para PC usa estádio com mais opacidade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        style={{ clipPath: "inset(0)" }}
       >
         {/* Estádio desfocado */}
         <div
@@ -75,7 +74,7 @@ export default function Page() {
         <div className="fm-grid-overlay absolute inset-0" />
         {/* Aura dourada respirando no topo */}
         <div
-          className="fm-aura absolute -top-32 inset-x-0 h-72"
+          className="fm-aura absolute -top-32 left-0 right-0 h-72"
           style={{
             background:
               "radial-gradient(ellipse 60% 100% at 50% 0%, oklch(0.74 0.14 85 / 0.1), transparent 70%)",
